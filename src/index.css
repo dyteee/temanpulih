@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-linen: #F6F8F7;
+  --color-ivory: #FFFFFF;
+  --color-sand: #F0F4F2;
+  --color-hairline: #E3E9E6;
+
+  --color-sage: #1D5E4F;
+  --color-sage-dark: #16483C;
+  --color-sage-soft: #EAF3F0;
+
+  --color-terracotta: #C86443;
+  --color-terracotta-dark: #B25335;
+  --color-terracotta-soft: #FAECE6;
+
+  --color-ochre: #C98A2C;
+  --color-ochre-soft: #FBF2DF;
+
+  --color-ink: #182420;
+  --color-ink-secondary: #4F5E58;
+  --color-ink-muted: #73827C;
+
+  --color-sos: #B83B3B;
+  --color-sos-soft: #FBEAEA;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #F6F8F7;
+  --bg-card: #FFFFFF;
+  --bg-sand: #F0F4F2;
+  --border-warm: #E3E9E6;
+  --brand-sage: #1D5E4F;
+  --brand-terracotta: #C86443;
+  --shadow-editorial: 0 2px 12px -4px rgba(20, 46, 39, 0.05);
+  --shadow-float: 0 12px 32px -14px rgba(20, 46, 39, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: #182420;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: #F6F8F7;
+  color: #182420;
+}
+
+.pb-safe {
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E3E9E6;
+  box-shadow: var(--shadow-editorial);
+}
+
+.editorial-card-soft {
+  background-color: #F0F4F2;
+  border: 1px solid #E3E9E6;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #FFFFFF !important;
+  color: #182420 !important;
+  border: 1px solid #E3E9E6 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 28px -12px rgba(20, 46, 39, 0.14) !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+}
+
+.leaflet-popup-tip {
+  background: #FFFFFF !important;
+}
+
+.tp-marker-pin {
+  background: transparent;
+  border: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F0F4F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C5D0CB;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A4B4AD;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-certificate,
+  #printable-certificate * {
+    visibility: visible;
+  }
+  #printable-certificate {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+    border: 2px solid #1F5C4D !important;
+  }
+}

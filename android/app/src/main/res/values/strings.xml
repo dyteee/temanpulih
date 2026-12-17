@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Teman Pulih</string>
+    <string name="title_activity_main">Teman Pulih</string>
+    <string name="package_name">id.temanpulih.app</string>
+    <string name="custom_url_scheme">id.temanpulih.app</string>
+</resources>

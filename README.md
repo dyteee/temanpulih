@@ -5,7 +5,7 @@
 > **Sub-Tema:** Sub-Tema 3 — *Smart Lifestyle & Digital Wellbeing*  
 > **Keterkaitan SDG:** SDG 3 — *Good Health and Well-being*
 
-- **Tautan Web Hosting:** `[Tautan Web Hosting]`
+- **Tautan Web Hosting:** `[https://temanpulih.smkn1ktg.net/#/login]`
 - **Tautan Video Demo:** `[Tautan Video Demo]`
 
 ---

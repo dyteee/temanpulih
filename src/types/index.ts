@@ -51,6 +51,7 @@ export interface AuthUser {
   companionId?: string;
   companionTrack?: CompanionTrack;
   companionLevel?: CompanionLevel;
+  passwordHash?: string;
 }
 
 export type UserRole = 'pencari' | 'pendamping' | 'keluarga' | 'admin';

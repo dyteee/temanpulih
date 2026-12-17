@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { CareRequest, CompanionProfile, Hospital, RealtimeLocation } from '../types';
+import { escapeHtml } from '../utils/security';
 
 interface PontianakMapProps {
   hospitals?: Hospital[];
@@ -84,10 +85,10 @@ export const PontianakMap: React.FC<PontianakMapProps> = ({
       const marker = L.marker([h.lat, h.lng], { icon }).addTo(group);
       marker.bindPopup(
         `<div style="min-width:190px">
-          <div style="font-size:11px;font-weight:700;color:#C86443;text-transform:uppercase;letter-spacing:0.04em">${h.type}${h.distanceKm !== undefined ? ` · ${h.distanceKm} km` : ''}</div>
-          <div style="font-size:14px;font-weight:700;color:#1E2421;margin-top:2px">${h.name}</div>
-          <div style="font-size:12px;color:#54605B;margin-top:4px">${h.address}</div>
-          <div style="font-size:11px;color:#1F5C4D;font-weight:600;margin-top:6px">${h.igd24Jam ? 'IGD 24 Jam · ' : ''}${h.bpjsSupport}</div>
+          <div style="font-size:11px;font-weight:700;color:#C86443;text-transform:uppercase;letter-spacing:0.04em">${escapeHtml(h.type)}${h.distanceKm !== undefined ? ` · ${h.distanceKm} km` : ''}</div>
+          <div style="font-size:14px;font-weight:700;color:#1E2421;margin-top:2px">${escapeHtml(h.name)}</div>
+          <div style="font-size:12px;color:#54605B;margin-top:4px">${escapeHtml(h.address)}</div>
+          <div style="font-size:11px;color:#1F5C4D;font-weight:600;margin-top:6px">${h.igd24Jam ? 'IGD 24 Jam · ' : ''}${escapeHtml(h.bpjsSupport)}</div>
         </div>`
       );
       if (onSelectHospital) {
@@ -98,7 +99,7 @@ export const PontianakMap: React.FC<PontianakMapProps> = ({
     companions.forEach((c) => {
       const icon = L.divIcon({
         className: 'tp-marker-pin',
-        html: `<div style="width:34px;height:34px;border-radius:999px;background:#1F5C4D;color:#FAF7F2;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;border:2.5px solid #FFFDF9;box-shadow:0 6px 14px rgba(31,92,77,0.28);">${c.avatarInitials}</div>`,
+        html: `<div style="width:34px;height:34px;border-radius:999px;background:#1F5C4D;color:#FAF7F2;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;border:2.5px solid #FFFDF9;box-shadow:0 6px 14px rgba(31,92,77,0.28);">${escapeHtml(c.avatarInitials)}</div>`,
         iconSize: [34, 34],
         iconAnchor: [17, 17],
       });
@@ -106,9 +107,9 @@ export const PontianakMap: React.FC<PontianakMapProps> = ({
       const marker = L.marker([c.lat, c.lng], { icon }).addTo(group);
       marker.bindPopup(
         `<div style="min-width:195px">
-          <div style="font-size:11px;font-weight:700;color:#1F5C4D">${c.track === 'relawan' ? 'Relawan Gratis' : 'Freelance Rp 10rb/jam'} · Level ${c.level}</div>
-          <div style="font-size:14px;font-weight:700;color:#1E2421;margin-top:2px">${c.name}</div>
-          <div style="font-size:12px;color:#54605B;margin-top:3px">Bahasa: ${c.languages.join(', ')}</div>
+          <div style="font-size:11px;font-weight:700;color:#1F5C4D">${c.track === 'relawan' ? 'Relawan Gratis' : 'Freelance Rp 10rb/jam'} · Level ${escapeHtml(c.level)}</div>
+          <div style="font-size:14px;font-weight:700;color:#1E2421;margin-top:2px">${escapeHtml(c.name)}</div>
+          <div style="font-size:12px;color:#54605B;margin-top:3px">Bahasa: ${escapeHtml(c.languages.join(', '))}</div>
           <div style="font-size:12px;color:#C98A2C;font-weight:600;margin-top:4px">★ ${c.rating} · ${c.completedHours} jam pengabdian</div>
         </div>`
       );
@@ -128,9 +129,9 @@ export const PontianakMap: React.FC<PontianakMapProps> = ({
       const marker = L.marker([req.lat + 0.0012, req.lng + 0.0012], { icon }).addTo(group);
       marker.bindPopup(
         `<div style="min-width:195px">
-          <div style="font-size:11px;font-weight:700;color:#C98A2C">${req.trackingCode} · ${req.status}</div>
-          <div style="font-size:13px;font-weight:700;color:#1E2421;margin-top:2px">${req.serviceTitle}</div>
-          <div style="font-size:12px;color:#54605B;margin-top:3px">${req.hospitalName}</div>
+          <div style="font-size:11px;font-weight:700;color:#C98A2C">${escapeHtml(req.trackingCode)} · ${escapeHtml(req.status)}</div>
+          <div style="font-size:13px;font-weight:700;color:#1E2421;margin-top:2px">${escapeHtml(req.serviceTitle)}</div>
+          <div style="font-size:12px;color:#54605B;margin-top:3px">${escapeHtml(req.hospitalName)}</div>
         </div>`
       );
       if (onSelectRequest) {
@@ -150,7 +151,7 @@ export const PontianakMap: React.FC<PontianakMapProps> = ({
         .bindPopup(
           `<div style="min-width:170px">
             <div style="font-size:11px;font-weight:700;color:#2563EB">LOKASI REAL-TIME ANDA</div>
-            <div style="font-size:13px;font-weight:700;color:#1E2421;margin-top:2px">${userLocation.label}</div>
+            <div style="font-size:13px;font-weight:700;color:#1E2421;margin-top:2px">${escapeHtml(userLocation.label)}</div>
             <div style="font-size:11px;color:#54605B;margin-top:3px">Akurasi ±${Math.round(userLocation.accuracy)} m</div>
           </div>`
         );

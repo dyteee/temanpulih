@@ -33,6 +33,7 @@ import { TEST_ACCOUNTS, TEST_COMPANION_PROFILE } from '../data/testAccounts';
 import { ALL_HOSPITALS } from '../data/hospitals';
 import { FREELANCE_RATE_PER_HOUR, SERVICE_CATALOG } from '../data/services';
 import { buildCompanionWhatsappUrl, normalizeWhatsappNumber } from '../utils/whatsapp';
+import { hashPassword } from '../utils/security';
 import {
   fetchNearbyIndonesiaHospitals,
   haversineKm,
@@ -804,6 +805,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     let user: AuthUser | undefined = matchedRegistered;
 
+    if (matchedRegistered) {
+      const cleanPassword = password.trim();
+      if (matchedRegistered.passwordHash) {
+        const expectedHash = hashPassword(cleanPassword, matchedRegistered.emailOrPhone);
+        if (expectedHash !== matchedRegistered.passwordHash) {
+          pushToast('Kata Sandi Salah', 'Periksa kembali kata sandi akun Anda.', 'terracotta');
+          return false;
+        }
+      } else if (cleanPassword.length < 6) {
+        pushToast('Kata Sandi Salah', 'Periksa kembali kata sandi akun Anda.', 'terracotta');
+        return false;
+      }
+    }
+
     if (!user) {
       const matchedTest = TEST_ACCOUNTS.find(
         (entry) =>
@@ -872,8 +887,35 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       );
       return;
     }
+    const cleanPassword = payload.password.trim();
+    if (cleanPassword.length < 6) {
+      pushToast('Kata Sandi Terlalu Pendek', 'Kata sandi minimal 6 karakter.', 'terracotta');
+      return;
+    }
+    const cleanContact = payload.emailOrPhone.trim();
+    const normalizedWa = normalizeWhatsappNumber(payload.whatsapp || cleanContact);
+    const duplicateExists =
+      registeredUsers.some(
+        (u) =>
+          u.role === payload.role &&
+          (u.emailOrPhone.toLowerCase() === cleanContact.toLowerCase() ||
+            (normalizedWa && u.whatsapp === normalizedWa))
+      ) ||
+      TEST_ACCOUNTS.some(
+        (entry) =>
+          entry.user.role === payload.role &&
+          (entry.user.emailOrPhone.toLowerCase() === cleanContact.toLowerCase() ||
+            (normalizedWa && entry.user.whatsapp === normalizedWa))
+      );
+    if (duplicateExists) {
+      pushToast(
+        'Akun Sudah Terdaftar',
+        'Email atau nomor HP ini sudah terdaftar pada peran tersebut. Silakan masuk.',
+        'terracotta'
+      );
+      return;
+    }
     const cleanName = payload.name.trim();
-    const normalizedWa = normalizeWhatsappNumber(payload.whatsapp || payload.emailOrPhone);
     const resolvedProvince = payload.province || userLocation?.province || 'Indonesia';
     const resolvedCity = payload.city || userLocation?.city || 'Indonesia';
     const resolvedDistrict = payload.district || userLocation?.district || resolvedCity;
@@ -941,6 +983,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       companionId,
       companionTrack: payload.role === 'pendamping' ? payload.track ?? 'relawan' : undefined,
       companionLevel: payload.role === 'pendamping' ? 'Baru' : undefined,
+      passwordHash: hashPassword(cleanPassword, cleanContact),
     };
     setRegisteredUsers((prev) => [newUser, ...prev]);
     setCurrentUser(newUser);

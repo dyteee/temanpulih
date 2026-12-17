@@ -329,6 +329,7 @@ export const LoginPage: React.FC = () => {
               <input
                 type="password"
                 required
+                minLength={mode === 'register' ? 6 : undefined}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Minimal 6 karakter"

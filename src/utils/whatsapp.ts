@@ -53,7 +53,9 @@ export function buildCompanionWhatsappUrl(
   );
 
   if (request.sensitiveHealthNotes) {
-    lines.push(`*Catatan Pasien:* ${request.sensitiveHealthNotes}`);
+    lines.push(
+      `*Catatan Kesehatan:* Tersedia aman di Ruang Kerja Teman Pulih (dilindungi UU PDP).`
+    );
   }
 
   lines.push(``, `Mohon konfirmasi kesediaannya ya. Terima kasih banyak!`);
